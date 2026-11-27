@@ -303,7 +303,7 @@ function start(){
  '<div class="card"><div class="lvls"><div class="lvx s"><span class="mm s"><i></i><i></i><i></i></span><div><b>Strikt RSI</b>Betydande aspirationsrisk</div></div><div class="lvx m"><span class="mm m"><i></i><i></i><i></i></span><div><b>Modifierad RSI / light</b>Lättare aspirationsrisk</div></div><div class="lvx c"><span class="o2">O₂</span><div><b>+ Kontrollerad</b>Betydande hypoxirisk – läggs ovanpå strikt eller modifierad</div></div></div>'+
  '<div class="meta"><span>8 slumpade patienter</span><span>Bonusrunda</span><span>Streak ger extrapoäng</span>'+(best()?'<span><b>Rekord '+best()+' %</b></span>':'')+'</div>'+
  '<button class="btn go">Starta spelet</button><button class="btn ghost" id="sx">Extraspel: sugkatetrar</button></div>'+
- '<div class="card" id="sum">'+SUM+'<button class="btn go">Jag har läst – starta passet</button></div>';
+ '<div class="card" id="sum">'+SUM+'<button class="btn go">Jag har läst – starta spelet</button></div>';
  $('#sx').onclick=suc;
  app.querySelectorAll('.go').forEach(b=>b.onclick=()=>{st={cases:shuf(C).slice(0,8),i:0,score:0,max:0,streak:0,log:[]};hud();show()});
 }
