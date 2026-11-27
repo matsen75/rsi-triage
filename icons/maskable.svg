@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#137080"/><stop offset="1" stop-color="#0a4650"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/><g transform="translate(56 56) scale(.78125)">
+  <g transform="translate(256 270)">
+    <path d="M-150 0 A150 150 0 0 1 -75 -129.9" fill="none" stroke="#4fc1a0" stroke-width="40"/>
+    <path d="M-75 -129.9 A150 150 0 0 1 75 -129.9" fill="none" stroke="#f7d354" stroke-width="40"/>
+    <path d="M75 -129.9 A150 150 0 0 1 150 0" fill="none" stroke="#f05a33" stroke-width="40"/>
+    <g transform="rotate(42)"><line x1="0" y1="0" x2="0" y2="-128" stroke="#fff" stroke-width="16" stroke-linecap="round"/></g>
+    <circle r="24" fill="#fff"/>
+  </g>
+  <path d="M86 380 H190 L212 346 L238 410 L262 330 L284 380 H426" fill="none" stroke="#7ff0c8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="462" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-weight="800" font-size="62" letter-spacing="6" fill="#fff">RSI</text>
+</g></svg>
