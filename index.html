@@ -7,7 +7,7 @@
 <meta name="description" content="Träna på att välja rätt RSI-nivå och åtgärder.">
 <meta name="theme-color" content="#0e5a66">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v2.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -174,7 +174,7 @@ main{max-width:700px;margin:0 auto;padding:18px max(4vw,14px) 60px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><img class="blogo" src="icons/logo-256.png" alt="">RSI-triage</div>
+  <div class="brand"><img class="blogo" src="icons/logo.png" alt="">RSI-triage</div>
   <span class="pill" id="pts">0 p</span>
   <span class="pill" id="stk" hidden></span>
   <button class="ib" id="helpBtn" aria-haspopup="dialog">PM</button>
@@ -299,7 +299,7 @@ function hud(){$('#pts').textContent=st?st.score+' p':'0 p';const k=$('#stk');if
 function prog(){return '<div class="prog">'+st.cases.map((c,i)=>'<i class="'+(i<st.i?'d':i===st.i?'c':'')+'"></i>').join('')+'<i class="'+(st.i>st.cases.length?'d':st.i===st.cases.length?'c':'')+'"></i></div>'}
 function start(){
  st=null;hud();
- app.innerHTML='<div class="hero2 pop"><div class="htxt"><h1>RSI-triage</h1><p>Bedöm risken och välj <b>vilken RSI</b> och <b>vilka åtgärder</b> som gäller enligt IPV Malmös PM och SFAI.</p></div><img class="hlogo" src="icons/logo-256.png" alt="RSI-triage-logga: två korsade endotrakealtuber"></div>'+
+ app.innerHTML='<div class="hero2 pop"><div class="htxt"><h1>RSI-triage</h1><p>Bedöm risken och välj <b>vilken RSI</b> och <b>vilka åtgärder</b> som gäller enligt IPV Malmös PM och SFAI.</p></div><img class="hlogo" src="icons/logo.png" alt="RSI-triage-logga: två korsade endotrakealtuber"></div>'+
  '<div class="card"><div class="lvls"><div class="lvx s"><span class="mm s"><i></i><i></i><i></i></span><div><b>Strikt RSI</b>Betydande aspirationsrisk</div></div><div class="lvx m"><span class="mm m"><i></i><i></i><i></i></span><div><b>Modifierad RSI / light</b>Lättare aspirationsrisk</div></div><div class="lvx c"><span class="o2">O₂</span><div><b>+ Kontrollerad</b>Betydande hypoxirisk – läggs ovanpå strikt eller modifierad</div></div></div>'+
  '<div class="meta"><span>8 slumpade patienter</span><span>Bonusrunda</span><span>Streak ger extrapoäng</span>'+(best()?'<span><b>Rekord '+best()+' %</b></span>':'')+'</div>'+
  '<button class="btn go">Starta spelet</button><button class="btn ghost" id="sx">Extraspel: sugkatetrar</button></div>'+
