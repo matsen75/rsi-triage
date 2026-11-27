@@ -8,7 +8,6 @@
 <meta name="theme-color" content="#0e5a66">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -32,6 +31,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-
 h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
 .top{position:sticky;top:0;padding-top:max(8px,env(safe-area-inset-top))!important;z-index:5;background:var(--teal);color:#fff;display:flex;align-items:center;gap:10px;padding:8px max(4vw,12px)}
 .top .brand{font:800 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;flex:1}
+.top .brand{display:flex;align-items:center;gap:8px}.blogo{width:30px;height:30px;border-radius:8px;background:#fafafa}
+.hlogo{width:100%;max-width:200px;justify-self:center;border-radius:28px;background:#fafafa;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
 .pill{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 10px;font:600 15px "Barlow Condensed",sans-serif;white-space:nowrap}
 .pill.fire{background:var(--acc)}
 .ib{background:#fff;color:var(--teal);border:0;border-radius:99px;font:700 15px "Barlow Condensed",sans-serif;padding:0 14px;min-height:36px;cursor:pointer}
@@ -173,7 +174,7 @@ main{max-width:700px;margin:0 auto;padding:18px max(4vw,14px) 60px}
 </head>
 <body>
 <header class="top">
-  <div class="brand">RSI-triage</div>
+  <div class="brand"><img class="blogo" src="icons/logo-256.png" alt="">RSI-triage</div>
   <span class="pill" id="pts">0 p</span>
   <span class="pill" id="stk" hidden></span>
   <button class="ib" id="helpBtn" aria-haspopup="dialog">PM</button>
@@ -298,7 +299,7 @@ function hud(){$('#pts').textContent=st?st.score+' p':'0 p';const k=$('#stk');if
 function prog(){return '<div class="prog">'+st.cases.map((c,i)=>'<i class="'+(i<st.i?'d':i===st.i?'c':'')+'"></i>').join('')+'<i class="'+(st.i>st.cases.length?'d':st.i===st.cases.length?'c':'')+'"></i></div>'}
 function start(){
  st=null;hud();
- app.innerHTML='<div class="hero2 pop"><div class="htxt"><h1>RSI-triage</h1><p>Bedöm risken och välj <b>vilken RSI</b> och <b>vilka åtgärder</b> som gäller enligt IPV Malmös PM och SFAI.</p></div>'+DIAL+'</div>'+
+ app.innerHTML='<div class="hero2 pop"><div class="htxt"><h1>RSI-triage</h1><p>Bedöm risken och välj <b>vilken RSI</b> och <b>vilka åtgärder</b> som gäller enligt IPV Malmös PM och SFAI.</p></div><img class="hlogo" src="icons/logo-256.png" alt="RSI-triage-logga: två korsade endotrakealtuber"></div>'+
  '<div class="card"><div class="lvls"><div class="lvx s"><span class="mm s"><i></i><i></i><i></i></span><div><b>Strikt RSI</b>Betydande aspirationsrisk</div></div><div class="lvx m"><span class="mm m"><i></i><i></i><i></i></span><div><b>Modifierad RSI / light</b>Lättare aspirationsrisk</div></div><div class="lvx c"><span class="o2">O₂</span><div><b>+ Kontrollerad</b>Betydande hypoxirisk – läggs ovanpå strikt eller modifierad</div></div></div>'+
  '<div class="meta"><span>8 slumpade patienter</span><span>Bonusrunda</span><span>Streak ger extrapoäng</span>'+(best()?'<span><b>Rekord '+best()+' %</b></span>':'')+'</div>'+
  '<button class="btn go">Starta spelet</button><button class="btn ghost" id="sx">Extraspel: sugkatetrar</button></div>'+
