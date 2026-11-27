@@ -413,7 +413,7 @@ function suc(){
   '<p class="story">Vilken sugkateter använder du för att suga i tuben?</p><div class="tray four">'+opts.map((c,i)=>'<button class="tile" data-i="'+i+'">'+conn(c)+'</button>').join('')+'</div><div id="qf"></div></div>';
   app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const c=opts[+b.dataset.i],ok=c===ans;if(ok)g.ok++;
    app.querySelectorAll('.tile').forEach((x,i)=>{x.disabled=true;x.insertAdjacentHTML('beforeend','<b>'+opts[i][0]+' Fr</b>');if(opts[i]===ans)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
-   $('#qf').innerHTML='<div class="res"><h3>'+(ok?'Rätt!':'Inte riktigt')+'</h3><p>'+ans[0]+' Fr ('+ans[1]+'). Katetern bör inte vara större än halva tubens innerdiameter: Fr ≈ tubens ID i mm × 1,5, avrundat nedåt.</p></div><button class="btn" id="nq">'+(g.q+1<SQ.length?'Nästa':'Se resultat')+'</button>';
+   $('#qf').innerHTML='<div class="res"><h3>'+(ok?'Rätt!':'Inte riktigt')+'</h3><p>'+ans[0]+' Fr ('+ans[1]+'). <b>Tumregel:</b> kateterns ytterdiameter högst halva tubens innerdiameter, dvs. Fr ≈ tubens ID i mm × 1,5, avrundat nedåt. En för grov kateter lämnar inget utrymme för luft att strömma in runt den, så sugen drar volym direkt ur lungan, med risk för atelektas och desaturation. Principen bygger på fysiologi och bänkstudier; det kliniska underlaget för just faktorn 1,5 är svagt.</p></div><button class="btn" id="nq">'+(g.q+1<SQ.length?'Nästa':'Se resultat')+'</button>';
    $('#nq').onclick=()=>{g.q++;q2()}});
  };
  const fin=()=>{
