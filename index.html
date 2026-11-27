@@ -400,7 +400,7 @@ function suc(){
  };
  const p1end=()=>{
   g.p1=Math.max(0,90-g.err*10);
-  app.innerHTML='<div class="card pop"><div class="res"><div class="rhead">'+ring(g.p1)+'<h3>'+(g.err?g.err+' fel – nu sitter det':'Felfritt!')+'</h3></div></div>'+
+  app.innerHTML='<div class="card pop"><div class="res"><div class="rhead">'+ring(Math.round(g.p1/90*100))+'<h3>'+(g.err?g.err+' fel – nu sitter det':'Felfritt!')+'</h3></div></div>'+
   '<div class="rail done">'+SC.map(c=>'<div class="slotc">'+conn(c,1)+'</div>').join('')+'</div>'+
   '<div class="tip"><b>Minnesregel:</b> grå, ljusgrön, ljusblå, svart, vit – sedan grön, orange, röd, gul. Färgkoden är vanlig praxis men inte helt standardiserad: kontrollera alltid storleken som står tryckt.</div>'+
   '<button class="btn" id="p2">Del 2: välj rätt kateter till tuben</button></div>';
