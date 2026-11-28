@@ -6,33 +6,33 @@
 <title>RSI-triage – bedömningsspel</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="Träna på att välja rätt RSI-nivå och åtgärder.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fefffc">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15161b">
+<meta name="theme-color" content="#0e5a66">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-v2.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RSI-triage">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Designsystem: General Intelligence – "en litterär tidskrift vid en lägereld".
+/* Layout och typografi: General Intelligence. Färger: RSI-triages egna (petrol #0e5a66, larmorange #f05a33).
+   Designsystem: General Intelligence – "en litterär tidskrift vid en lägereld".
    Pergamentbakgrund, serif för rubriker, sans för allt som går att trycka på,
    tunna mist-linjer i stället för skuggor, en enda fylld knapp (dusk).
    Statusfärgerna bär nivåerna: strikt = danger, modifierad = success, kontrollerad = info.
    Värmen bor i pixelillustrationen. */
 :root{color-scheme:light dark;
---parchment:light-dark(#fefffc,#15161b);--paper:light-dark(#ffffff,#1e1f26);--linen:light-dark(#f9faf7,#25262e);
---ink-black:light-dark(#171717,#f4f5f1);--graphite:light-dark(#2c2c2c,#ecede8);--charcoal:light-dark(#444141,#cfd1cc);--ash:light-dark(#646464,#a0a39f);
---fog:light-dark(#b4b8b4,#5e625e);--mist:light-dark(#dee2de,#353a36);--twilight:light-dark(#282834,#dcdde6);--dusk:light-dark(#1f1f29,#f1f2ec);
---signal:light-dark(#41a1cf,#62b6e0);--control:light-dark(#878b87,#72766f);
---danger:light-dark(#b03a2a,#f2917f);--danger-s:light-dark(#fbedea,#3a201c);
---warning:light-dark(#875400,#e6b75e);--warning-s:light-dark(#faf1df,#342a19);
---success:light-dark(#2a744a,#82c99d);--success-s:light-dark(#e9f3ec,#1c2e23);
---info:light-dark(#086d9e,#7ec2e5);--info-s:light-dark(#e8f2f8,#18293a);
+--parchment:light-dark(#eef4f4,#0b1f23);--paper:light-dark(#ffffff,#13323a);--linen:light-dark(#f4f9f9,#163a42);
+--ink-black:light-dark(#0c2a30,#e6f2f2);--graphite:light-dark(#0c2a30,#e6f2f2);--charcoal:light-dark(#1d3c42,#cfe3e4);--ash:light-dark(#4f6d72,#9dbcbf);
+--fog:light-dark(#9fbcbf,#3c6a73);--mist:light-dark(#c9dcdd,#24505a);--twilight:light-dark(#0e5a66,#4fb3bf);--dusk:light-dark(#0e5a66,#4fb3bf);
+--signal:#f05a33;--acc:#f05a33;--control:light-dark(#6f8b8f,#7fa3a7);--teal:#0e5a66;
+--danger:light-dark(#c4361a,#ff7a5c);--danger-s:light-dark(#fde4dc,#4a2219);
+--warning:light-dark(#a8441a,#ffa077);--warning-s:light-dark(#fbe6d9,#45291b);
+--success:light-dark(#1f7a5f,#4fd49a);--success-s:light-dark(#ddf3ec,#173f38);
+--info:light-dark(#0e5a66,#4fb3bf);--info-s:light-dark(#d5e9ea,#1b4a53);
 --serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,sans-serif;
 --shadow-card:0 1px 1px rgba(0,0,0,.08),0 4px 5px rgba(0,0,0,.08);
 --shadow-atm:0 2px 2px rgba(0,0,0,.06),0 0 0 5px rgba(0,0,0,.04);
@@ -46,13 +46,13 @@ p{margin:0 0 12px}
 
 /* Toppfält: lugnt, pergament med hårlinje */
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px max(4vw,16px);padding-top:max(8px,env(safe-area-inset-top))!important;min-height:52px;
- background:color-mix(in srgb,var(--parchment) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--mist);color:var(--graphite)}
-.top .brand{flex:1;display:flex;align-items:center;gap:8px;font:400 22px/1 var(--serif);letter-spacing:-.02em;font-feature-settings:"liga" 0}
-.blogo{width:32px;height:32px}
-.pill{border:1px solid var(--mist);background:var(--linen);border-radius:8px;padding:4px 10px;font:500 13px/1.2 var(--sans);color:var(--charcoal);white-space:nowrap}
-.pill.fire{background:var(--warning-s);border-color:transparent;color:var(--warning)}
-.ib{background:transparent;color:var(--twilight);border:1px solid var(--twilight);border-radius:8px;font:500 15px var(--sans);padding:0 14px;min-height:44px;cursor:pointer}
-.ib:hover{background:var(--linen)}
+ background:var(--teal);color:#fff}
+.top .brand{flex:1;color:#fff;display:flex;align-items:center;gap:8px;font:400 22px/1 var(--serif);letter-spacing:-.02em;font-feature-settings:"liga" 0}
+.blogo{width:32px;height:32px;filter:drop-shadow(0 0 1px #fff)}
+.pill{background:rgba(255,255,255,.16);border-radius:8px;padding:4px 10px;font:500 13px/1.2 var(--sans);color:#fff;white-space:nowrap}
+.pill.fire{background:var(--acc);color:#fff}
+.ib{background:#fff;color:var(--teal);border:1px solid #fff;border-radius:8px;font:500 15px var(--sans);padding:0 14px;min-height:44px;cursor:pointer}
+.ib:hover{background:#e3f3f3}
 
 @media (prefers-reduced-motion:reduce){.pop{animation:none!important}.meter .mk{transition:none!important}}
 main{max-width:700px;margin:0 auto;padding:20px max(4vw,16px) 64px}
@@ -60,8 +60,8 @@ main{max-width:700px;margin:0 auto;padding:20px max(4vw,16px) 64px}
 
 /* Patientband */
 .band{display:flex;align-items:stretch;border:1px solid var(--mist);border-radius:12px;overflow:hidden;margin-bottom:16px;background:var(--paper)}
-.band .tag{display:flex;align-items:center;justify-content:center;min-width:76px;padding:8px 12px;font:500 13px/1.2 var(--sans);background:var(--danger-s);color:var(--danger)}
-.band .tag.tA{background:var(--warning-s);color:var(--warning)}.band .tag.tT{background:var(--danger-s);color:var(--danger)}.band .tag.tE{background:var(--info-s);color:var(--info)}
+.band .tag{display:flex;align-items:center;justify-content:center;min-width:76px;padding:8px 12px;font:500 13px/1.2 var(--sans);font-weight:600;background:#b3261e;color:#fff}
+.band .tag.tA{background:#c9531f}.band .tag.tT{background:#b3261e}.band .tag.tE{background:var(--teal)}
 .band .who{flex:1;padding:10px 14px}
 .band .who h2{font-size:26px}
 .band .who small{display:block;margin-top:2px;color:var(--ash);font-size:13px}
@@ -92,7 +92,7 @@ main{max-width:700px;margin:0 auto;padding:20px max(4vw,16px) 64px}
 .acts{display:grid;gap:6px}
 .act{display:flex;gap:12px;align-items:center;border:1px solid var(--mist);border-radius:8px;background:var(--paper);color:var(--charcoal);padding:10px 14px;min-height:52px;text-align:left;font:inherit;font-size:15px;cursor:pointer}
 .act:hover:not(:disabled){border-color:var(--fog)}
-.act .bx{flex:none;width:22px;height:22px;border-radius:5px;border:1.5px solid var(--control);display:grid;place-items:center;font-weight:600;font-size:13px;color:var(--parchment)}
+.act .bx{flex:none;width:22px;height:22px;border-radius:5px;border:1.5px solid var(--control);display:grid;place-items:center;font-weight:600;font-size:13px;color:#fff}
 .act[aria-pressed=true]{border-color:var(--twilight);background:var(--linen)}
 .act[aria-pressed=true] .bx{background:var(--dusk);border-color:var(--dusk)}
 .act.req{border-color:var(--success);box-shadow:inset 0 0 0 1px var(--success)}
@@ -104,7 +104,7 @@ main{max-width:700px;margin:0 auto;padding:20px max(4vw,16px) 64px}
 .grp:first-child{margin-top:0}
 
 /* Knappar: en fylld (dusk), övriga konturer. Aldrig skugga. */
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid var(--dusk);border-radius:8px;background:var(--dusk);color:var(--parchment);font:500 16px/1.2 var(--sans);letter-spacing:-.01em;padding:12px 16px;margin-top:16px;cursor:pointer;min-height:48px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid var(--acc);border-radius:8px;background:var(--acc);color:#fff;font:600 16px/1.2 var(--sans);letter-spacing:-.01em;padding:12px 16px;margin-top:16px;cursor:pointer;min-height:48px}
 .btn:not(.ghost)::after{content:"→"}
 .btn:hover:not(:disabled){opacity:.9}
 .btn:disabled{opacity:.35;cursor:not-allowed}
@@ -118,7 +118,7 @@ main{max-width:700px;margin:0 auto;padding:20px max(4vw,16px) 64px}
 .meter{margin:14px 0}
 .meter .lb{display:flex;justify-content:space-between;font-size:14px;font-weight:500;color:var(--graphite)}
 .meter .lb span:last-child{color:var(--ash);font-weight:400}
-.meter .tr{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--success),var(--warning) 55%,var(--danger));position:relative;margin-top:6px}
+.meter .tr{height:8px;border-radius:99px;background:linear-gradient(90deg,#4fc1a0,#f7d354 55%,#f05a33);position:relative;margin-top:6px}
 .meter .mk{position:absolute;top:-6px;width:4px;height:20px;border-radius:2px;background:var(--graphite);box-shadow:0 0 0 2px var(--paper);transform:translateX(-50%);transition:left .8s cubic-bezier(.2,.9,.3,1.1)}
 .score{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 .score .chip{border:0;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:500}
@@ -131,11 +131,20 @@ main{max-width:700px;margin:0 auto;padding:20px max(4vw,16px) 64px}
 .hero{text-align:center;padding:32px 20px}
 .hero h1{font-size:clamp(34px,9vw,48px)}
 .hero p{max-width:52ch;margin:10px auto}
-.hero2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:center;background:var(--paper);border:1px solid var(--mist);border-radius:24px;box-shadow:var(--shadow-atm);padding:24px;margin:8px 0 24px}
+.hero2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:end;background:var(--teal);color:#e3f3f3;border-radius:24px;box-shadow:var(--shadow-atm);padding:24px 24px 0;margin:8px 0 24px;overflow:hidden}
+.hero2 h1{color:#fff}.hero2 b{color:#fff}.hero2 .htxt{align-self:center;padding-bottom:24px}
 .hero2 h1{font-size:clamp(40px,9vw,54px);line-height:1.1}
 .hero2 p{margin:12px 0 0;font-size:17px;line-height:1.45}
-.scene{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:16px;image-rendering:pixelated;image-rendering:crisp-edges}
-@media(max-width:520px){.hero2{grid-template-columns:1fr;padding:16px 16px 20px}.scene{order:-1;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}}
+.scene{display:block;width:100%;max-width:230px;height:auto;justify-self:center;margin-bottom:-6px}
+@media(max-width:520px){.hero2{grid-template-columns:1fr 120px;padding:18px 16px 0;gap:8px}.hero2 .htxt{padding-bottom:18px}.hero2 h1{font-size:38px}.hero2 p{font-size:15px}}
+/* Figurer från bildbladet */
+.fig{float:right;width:auto;height:150px;margin:-4px -4px 6px 12px}
+.fig.sm{height:120px}
+.kata{position:relative;height:200px;margin:0 auto 8px;width:220px}
+.kata img{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-50%);opacity:0;animation:kata 3.5s steps(1,end) infinite}
+.kata img:nth-child(1){animation-delay:-3.5s}.kata img:nth-child(2){animation-delay:-2.8s}.kata img:nth-child(3){animation-delay:-2.1s}.kata img:nth-child(4){animation-delay:-1.4s}.kata img:nth-child(5){animation-delay:-.7s}
+@keyframes kata{0%{opacity:1}20%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.kata img{animation:none}.kata img:nth-child(3){opacity:1}}
 .lvls{display:grid;gap:8px;text-align:left;margin:0 0 14px}
 .lvx{display:flex;gap:14px;align-items:center;border-radius:12px;padding:12px 14px;border:1px solid var(--mist);background:var(--paper)}
 .lvx b{display:block;font:400 20px/1.25 var(--serif);letter-spacing:-.015em;font-feature-settings:"liga" 0;color:var(--graphite)}
@@ -174,7 +183,7 @@ main{max-width:700px;margin:0 auto;padding:20px max(4vw,16px) 64px}
 .ov h2{font-size:30px;margin-bottom:8px}
 .ov h3{font-size:20px;margin:24px 0 6px}
 .ov ul{margin:4px 0;padding-left:20px}
-.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--ash);padding-top:18px;margin-top:14px;background:linear-gradient(90deg,var(--success),var(--warning) 50%,var(--danger)) top/100% 6px no-repeat}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--ash);padding-top:18px;margin-top:14px;background:linear-gradient(90deg,#4fc1a0,#f7d354 50%,#f05a33) top/100% 6px no-repeat}
 .lvc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
 .lc{border-radius:12px;padding:12px 14px;font-size:15px}
 .lc b{display:block;font:400 20px/1.25 var(--serif);letter-spacing:-.015em;font-feature-settings:"liga" 0}
@@ -216,7 +225,7 @@ main{max-width:700px;margin:0 auto;padding:20px max(4vw,16px) 64px}
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovh">
   <div class="card">
-    <h2 id="ovh">PM-sammanfattning: RSI</h2>
+    <img class="fig sm" src="img/checklista.png" alt=""><h2 id="ovh">PM-sammanfattning: RSI</h2>
     <p class="ref">Sammanfattning av PM "Rapid sequence induction (RSI) vid operationsavdelningar IPV Malmö". Generella råd från SFAI ligger sist, separat.</p>
     <p><b>Syfte:</b> RSI ges vid förhöjd aspirationsrisk, men risken varierar. PM:et hjälper dig balansera RSI-strategin mot hypoxirisk, risk för hemodynamisk kollaps och val av induktionsmedel i förhållande till fortsatt underhåll.</p>
     <div class="scale" aria-hidden="true"><span>Lättare aspirationsrisk</span><span>Betydande aspirationsrisk</span></div>
@@ -332,7 +341,7 @@ function hud(){$('#pts').textContent=st?st.score+' p':'0 p';const k=$('#stk');if
 function prog(){return '<div class="prog">'+st.cases.map((c,i)=>'<i class="'+(i<st.i?'d':i===st.i?'c':'')+'"></i>').join('')+'<i class="'+(st.i>st.cases.length?'d':st.i===st.cases.length?'c':'')+'"></i></div>'}
 function start(){
  st=null;hud();
- app.innerHTML='<div class="hero2 pop"><div class="htxt"><h1>RSI-triage</h1><p>Bedöm risken och välj <b>vilken RSI</b> och <b>vilka åtgärder</b> som gäller enligt IPV Malmös PM och SFAI.</p></div><img class="scene" src="img/sjukskoterska.gif" width="128" height="128" alt="Pixlad anestesisjuksköterska som håller en endotrakealtub och en sugkateter i solnedgång"></div>'+
+ app.innerHTML='<div class="hero2 pop"><div class="htxt"><h1>RSI-triage</h1><p>Bedöm risken och välj <b>vilken RSI</b> och <b>vilka åtgärder</b> som gäller enligt IPV Malmös PM och SFAI.</p></div><img class="scene" src="img/tub-kateter.png" width="333" height="451" alt="Pixlad anestesisjuksköterska med endotrakealtub och sugkateter"></div>'+
  '<div class="card"><div class="lvls"><div class="lvx s"><span class="mm s"><i></i><i></i><i></i></span><div><b>Strikt RSI</b>Betydande aspirationsrisk</div></div><div class="lvx m"><span class="mm m"><i></i><i></i><i></i></span><div><b>Modifierad RSI / light</b>Lättare aspirationsrisk</div></div><div class="lvx c"><span class="o2">O₂</span><div><b>+ Kontrollerad</b>Betydande hypoxirisk – läggs ovanpå strikt eller modifierad</div></div></div>'+
  '<div class="meta"><span>8 slumpade patienter</span><span>Bonusrunda</span><span>Streak ger extrapoäng</span>'+(best()?'<span><b>Rekord '+best()+' %</b></span>':'')+'</div>'+
  '<button class="btn go">Starta spelet</button><button class="btn ghost" id="sx">Extraspel: sugkatetrar</button></div>'+
@@ -375,7 +384,7 @@ function grade(){
  $('#sub').remove();
  const title=good?(st.streak>2?'Lysande – '+st.streak+' i rad!':'Säker induktion!'):s>=max*.5?'Nästan – kolla detaljerna':'Aspirationsrisk ignorerad…';
  const pc=Math.round(s/max*100),R=2*Math.PI*30;
- $('#fb').innerHTML='<div class="card pop"><div class="res"><div class="rhead"><svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><circle class="rv '+(good?'g':s>=max*.5?'y':'b')+'" cx="36" cy="36" r="30" stroke-dasharray="'+(R*pc/100).toFixed(1)+' '+R.toFixed(1)+'"/><text x="36" y="42">'+pc+'%</text></svg><h3>'+title+'</h3></div><div><b>Facit:</b> '+LV[c.lv][0]+(c.accFull?' eller '+LV[c.acc][0].replace(/^./,m=>m.toLowerCase()):'')+(c.ctrl?' + kontrollerad':'')+(lvAcc&&!c.accFull?' · du valde '+LV[p.lv][0]+', vilket också är försvarbart – åtgärderna bedöms utifrån ditt val':'')+'</div>'+
+ $('#fb').innerHTML='<div class="card pop"><div class="res">'+fig(good?'tumme-upp':s>=max*.5?'checklista':'armar-i-kors')+'<div class="rhead"><svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><circle class="rv '+(good?'g':s>=max*.5?'y':'b')+'" cx="36" cy="36" r="30" stroke-dasharray="'+(R*pc/100).toFixed(1)+' '+R.toFixed(1)+'"/><text x="36" y="42">'+pc+'%</text></svg><h3>'+title+'</h3></div><div><b>Facit:</b> '+LV[c.lv][0]+(c.accFull?' eller '+LV[c.acc][0].replace(/^./,m=>m.toLowerCase()):'')+(c.ctrl?' + kontrollerad':'')+(lvAcc&&!c.accFull?' · du valde '+LV[p.lv][0]+', vilket också är försvarbart – åtgärderna bedöms utifrån ditt val':'')+'</div>'+
  '<div class="score">'+pts.map(x=>'<span class="chip '+x[0]+'">'+x[1]+'</span>').join('')+'</div></div>'+
  '<div class="meter"><div class="lb"><span>Aspirationsrisk</span><span>'+(c.asp>60?'hög':c.asp>35?'måttlig':'låg')+'</span></div><div class="tr"><i class="mk" style="left:0%" data-v="'+c.asp+'"></i></div></div>'+
  '<div class="meter"><div class="lb"><span>Hypoxirisk</span><span>'+(c.hyp>60?'hög':c.hyp>35?'måttlig':'låg')+'</span></div><div class="tr"><i class="mk" style="left:0%" data-v="'+c.hyp+'"></i></div></div>'+
@@ -389,7 +398,7 @@ function seq(){
  const pool=shuf(SEQ_OK.concat(SEQ_BAD));st.seq=[];
  const draw=()=>{
   app.innerHTML=prog()+'<div class="card pop"><div class="band"><div class="tag">!</div><div class="who"><h2>Det kräks!</h2><small>Bonusrunda · under induktionen</small></div><div class="clip"></div></div>'+
-  '<p class="story">Patienten regurgiterar precis när relaxantia slår till. Tryck på åtgärderna i den ordning teamet går igenom dem.</p>'+
+  fig('kamp-1')+'<p class="story">Patienten regurgiterar precis när relaxantia slår till. Tryck på åtgärderna i den ordning teamet går igenom dem.</p>'+
   '<div class="seq">'+[0,1,2,3].map(i=>'<div class="slot"><span class="n">'+(i+1)+'</span><span class="t">'+(st.seq[i]?esc(st.seq[i]):'')+'</span></div>').join('')+'</div>'+
   '<div class="step">Åtgärder</div><div class="acts">'+pool.map((t,i)=>st.seq.includes(t)?'':'<button class="act" data-i="'+i+'"><span class="bx">+</span><span>'+esc(t)+'</span></button>').join('')+'</div>'+
   (st.seq.length?'<button class="btn ghost" id="undo">Ångra senaste</button>':'')+'<div id="fb"></div></div>';
@@ -401,7 +410,7 @@ function seq(){
 function doneSeq(){
  let s=0;st.seq.forEach((t,i)=>{if(t===SEQ_OK[i])s+=25});const bad=st.seq.filter(t=>SEQ_BAD.includes(t)).length;s=Math.max(0,s-bad*25);
  st.score+=s;st.max+=100;st.log.push(['Bonus: kräkning',s,100]);hud();
- app.innerHTML=prog()+'<div class="card pop"><div class="res"><h3>'+(s===100?'Luftvägen räddad!':'Rätt ordning')+'</h3>'+
+ app.innerHTML=prog()+'<div class="card pop"><div class="res">'+fig(s===100?'kamp-3':'kamp-4')+'<h3>'+(s===100?'Luftvägen räddad!':'Rätt ordning')+'</h3>'+
  '<div class="seq">'+SEQ_OK.map((t,i)=>'<div class="slot"><span class="n">'+(i+1)+'</span><span class="t">'+t+(st.seq[i]===t?' ✓':'')+'</span></div>').join('')+'</div>'+
  '<div class="score"><span class="chip '+(s?'p':'n')+'">+'+s+' p</span></div></div>'+
  '<p>Vänster sidoläge gör att innehållet rinner ut i stället för ned i trakea, och tungan faller åt rätt håll för intubation. Allt görs <b>så samtidigt som möjligt</b> – målet är att säkra luftvägen snabbt och minimera aspirerad mängd.</p>'+
@@ -412,7 +421,7 @@ function doneSeq(){
 function end(){
  const pc=Math.round(st.score/st.max*100),b=best();if(pc>b)setBest(pc);
  const rank=pc>=90?'RSI-mästare':pc>=75?'Säker RSI-ledare':pc>=50?'Godkänd induktör':'Hämta sugen och läs PM:et';
- app.innerHTML='<div class="card hero pop"><div class="big">'+pc+' %</div><h1 style="font-size:40px">'+rank+'</h1><p>'+st.score+' poäng'+(pc>b&&b?' – nytt rekord!':'')+'</p>'+
+ app.innerHTML='<div class="card hero pop">'+(pc>=75?KATA:'<img class="fig" style="float:none;margin:0 auto 8px;display:block" src="img/'+(pc>=50?'tumme-upp':'armar-i-kors')+'.png" alt="">')+'<div class="big">'+pc+' %</div><h1 style="font-size:40px">'+rank+'</h1><p>'+st.score+' poäng'+(pc>b&&b?' – nytt rekord!':'')+'</p>'+
  '<ul class="sum">'+st.log.map(x=>'<li><span>'+esc(x[0])+'</span><span>'+x[1]+' / '+x[2]+'</span></li>').join('')+'</ul>'+
  '<button class="btn" id="again">Nytt pass</button><button class="btn ghost" id="sx2">Extraspel: sugkatetrar</button><button class="btn ghost" id="lh2">PM-sammanfattning</button></div>';
  $('#sx2').onclick=suc;
@@ -425,7 +434,7 @@ function suc(){
  st=null;hud();const g={pool:shuf(SC),done:[],err:0};
  const draw=()=>{
   app.innerHTML='<div class="card pop"><div class="band"><div class="tag tE">Extra</div><div class="who"><h2>Sortera sugkatetrar</h2><small>Del 1 av 2 · minst till störst</small></div><div class="clip"></div></div>'+
-  '<p class="story">Tryck på kopplingarna i storleksordning, från minsta till största Fr. Ingen storlek står utskriven – bara färgen.</p>'+
+  fig('bricka','sm')+'<p class="story">Tryck på kopplingarna i storleksordning, från minsta till största Fr. Ingen storlek står utskriven – bara färgen.</p>'+
   '<div class="rail">'+SC.map((c,i)=>'<div class="slotc">'+(g.done[i]?conn(g.done[i],1):'<i>'+(i+1)+'</i>')+'</div>').join('')+'</div>'+
   '<div class="step">Kopplingar</div><div class="tray">'+g.pool.map((c,i)=>g.done.includes(c)?'':'<button class="tile" data-i="'+i+'" aria-label="'+c[1]+' koppling">'+conn(c)+'</button>').join('')+'</div>'+
   '<p class="ref">Fel: '+g.err+'</p></div>';
@@ -433,7 +442,7 @@ function suc(){
  };
  const p1end=()=>{
   g.p1=Math.max(0,90-g.err*10);
-  app.innerHTML='<div class="card pop"><div class="res"><div class="rhead">'+ring(Math.round(g.p1/90*100))+'<h3>'+(g.err?g.err+' fel – nu sitter det':'Felfritt!')+'</h3></div></div>'+
+  app.innerHTML='<div class="card pop"><div class="res">'+fig(g.err?'checklista':'tumme-upp','sm')+'<div class="rhead">'+ring(Math.round(g.p1/90*100))+'<h3>'+(g.err?g.err+' fel – nu sitter det':'Felfritt!')+'</h3></div></div>'+
   '<div class="rail done">'+SC.map(c=>'<div class="slotc">'+conn(c,1)+'</div>').join('')+'</div>'+
   '<div class="tip"><b>Minnesregel:</b> grå, ljusgrön, ljusblå, svart, vit – sedan grön, orange, röd, gul. Färgkoden är vanlig praxis men inte helt standardiserad: kontrollera alltid storleken som står tryckt.</div>'+
   '<button class="btn" id="p2">Del 2: välj rätt kateter till tuben</button></div>';
@@ -451,13 +460,15 @@ function suc(){
  };
  const fin=()=>{
   const tot=Math.round((g.p1+g.ok*25)/(90+SQ.length*25)*100);
-  app.innerHTML='<div class="card hero pop"><div class="big">'+tot+' %</div><h1 style="font-size:40px">'+(tot>=90?'Sugmästare':tot>=70?'Säker på sugen':'Repetera färgerna')+'</h1>'+
+  app.innerHTML='<div class="card hero pop"><img class="fig" style="float:none;margin:0 auto 8px;display:block" src="img/'+(tot>=70?'tumme-upp':'dropp')+'.png" alt=""><div class="big">'+tot+' %</div><h1 style="font-size:40px">'+(tot>=90?'Sugmästare':tot>=70?'Säker på sugen':'Repetera färgerna')+'</h1>'+
   '<ul class="sum"><li><span>Sortering</span><span>'+g.err+' fel</span></li><li><span>Kateter till tub</span><span>'+g.ok+' / '+SQ.length+'</span></li></ul>'+
   '<button class="btn" id="sa">Spela igen</button><button class="btn ghost" id="sb">Till start</button></div>';
   $('#sa').onclick=suc;$('#sb').onclick=start;
  };
  draw();window.scrollTo({top:0});
 }
+const fig=(n,c)=>'<img class="fig'+(c?' '+c:'')+'" src="img/'+n+'.png" alt="">';
+const KATA='<div class="kata" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<img src="img/kamp-'+i+'.png" alt="">').join('')+'</div>';
 const ring=pc=>{const R=2*Math.PI*30;return '<svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><circle class="rv '+(pc>=80?'g':pc>=50?'y':'b')+'" cx="36" cy="36" r="30" stroke-dasharray="'+(R*pc/100).toFixed(1)+' '+R.toFixed(1)+'"/><text x="36" y="42">'+pc+'%</text></svg>'};
 function openOv(){$('#ov').classList.add('on');$('#closeOv').focus()}
 function closeOv(){$('#ov').classList.remove('on')}
