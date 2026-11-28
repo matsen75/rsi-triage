@@ -341,7 +341,7 @@ function hud(){$('#pts').textContent=st?st.score+' p':'0 p';const k=$('#stk');if
 function prog(){return '<div class="prog">'+st.cases.map((c,i)=>'<i class="'+(i<st.i?'d':i===st.i?'c':'')+'"></i>').join('')+'<i class="'+(st.i>st.cases.length?'d':st.i===st.cases.length?'c':'')+'"></i></div>'}
 function start(){
  st=null;hud();
- app.innerHTML='<div class="hero2 pop"><div class="htxt"><h1>RSI-triage</h1><p>Bedöm risken och välj <b>vilken RSI</b> och <b>vilka åtgärder</b> som gäller enligt IPV Malmös PM och SFAI.</p></div><img class="scene" src="img/tub-kateter.png" width="333" height="451" alt="Pixlad anestesisjuksköterska med endotrakealtub och sugkateter"></div>'+
+ app.innerHTML='<div class="hero2 pop"><div class="htxt"><h1>RSI-triage</h1><p>Bedöm risken och välj <b>vilken RSI</b> och <b>vilka åtgärder</b> som gäller enligt IPV Malmös PM och SFAI.</p></div><img class="scene" src="img/tub-kateter.png" width="240" height="322" alt="Pixlad anestesisjuksköterska med endotrakealtub och sugkateter"></div>'+
  '<div class="card"><div class="lvls"><div class="lvx s"><span class="mm s"><i></i><i></i><i></i></span><div><b>Strikt RSI</b>Betydande aspirationsrisk</div></div><div class="lvx m"><span class="mm m"><i></i><i></i><i></i></span><div><b>Modifierad RSI / light</b>Lättare aspirationsrisk</div></div><div class="lvx c"><span class="o2">O₂</span><div><b>+ Kontrollerad</b>Betydande hypoxirisk – läggs ovanpå strikt eller modifierad</div></div></div>'+
  '<div class="meta"><span>8 slumpade patienter</span><span>Bonusrunda</span><span>Streak ger extrapoäng</span>'+(best()?'<span><b>Rekord '+best()+' %</b></span>':'')+'</div>'+
  '<button class="btn go">Starta spelet</button><button class="btn ghost" id="sx">Extraspel: sugkatetrar</button></div>'+
@@ -468,7 +468,7 @@ function suc(){
  draw();window.scrollTo({top:0});
 }
 const fig=(n,c)=>'<img class="fig'+(c?' '+c:'')+'" src="img/'+n+'.png" alt="">';
-const KATA='<div class="kata" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<img src="img/kamp-'+i+'.png" alt="">').join('')+'</div>';
+const KATA='<div class="kata" aria-hidden="true">'+[257,248,265,213,248].map((h,i)=>'<img src="img/kamp-'+(i+1)+'.png" style="height:'+(h/265*100).toFixed(1)+'%" alt="">').join('')+'</div>';
 const ring=pc=>{const R=2*Math.PI*30;return '<svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><circle class="rv '+(pc>=80?'g':pc>=50?'y':'b')+'" cx="36" cy="36" r="30" stroke-dasharray="'+(R*pc/100).toFixed(1)+' '+R.toFixed(1)+'"/><text x="36" y="42">'+pc+'%</text></svg>'};
 function openOv(){$('#ov').classList.add('on');$('#closeOv').focus()}
 function closeOv(){$('#ov').classList.remove('on')}
