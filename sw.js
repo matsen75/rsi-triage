@@ -1,5 +1,5 @@
-const CACHE='rsi-triage-v12';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icons/icon-192-v3.png','./icons/icon-512-v3.png','./icons/maskable-512-v3.png','./icons/apple-touch-icon-v3.png','./icons/favicon-32-v3.png','./icons/logo-v3.png','./img/tub-kateter.png'];
+const CACHE='rsi-triage-v13';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icons/icon-192-v4.png','./icons/icon-512-v4.png','./icons/maskable-512-v4.png','./icons/apple-touch-icon-v4.png','./icons/favicon-32-v4.png','./img/tub-kateter.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 // Nätverk först (så uppdateringar slår igenom), cache som reserv offline
