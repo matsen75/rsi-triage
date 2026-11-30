@@ -96,6 +96,7 @@ main{max-width:700px;margin:0 auto;padding:20px max(4vw,16px) 64px}
 .act[aria-pressed=true]{border-color:var(--twilight);background:var(--linen)}
 .act[aria-pressed=true] .bx{background:var(--dusk);border-color:var(--dusk)}
 .act.req{border-color:var(--success);box-shadow:inset 0 0 0 1px var(--success)}
+.act.miss{border-color:var(--danger);background:var(--danger-s);box-shadow:inset 0 0 0 1px var(--danger)}
 .seq .act .bx,.acts [data-i] .bx{color:var(--twilight)}
 .vd{display:block;font:500 13px var(--sans);margin-top:2px}.vd.ok,.okc{color:var(--success)}.vd.op,.nt{color:var(--ash);font-weight:400}.nt{display:block;font-size:14px}.vd.no,.noc{color:var(--danger)}
 .fac{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px;font-size:15px}.fac ul{margin:4px 0 8px;padding-left:18px}
@@ -379,7 +380,7 @@ function grade(){
  st.score+=s+bonus;st.max+=max;st.log.push([c.n,s,max]);hud();
  app.querySelectorAll('button.opt,button.act').forEach(b=>b.disabled=true);
  const NOTE={vs:'Inte nödvändig inför induktionen. Kan ändå vara indicerad – beslut tas på plats.',man:'Går alltid bra.',tci:'Möjligt vid modifierad RSI: propofol overshoot upp till 600 %, 1800 ml/h vid bra PVK.',vl:'Rekommenderas, men direktlaryngoskopi går bra om luftvägen bedöms lämplig.',dl:'Går bra om luftvägen bedöms lämplig.',ts:'Diskutera vid checklistans RSI-punkt.',apo:'Förlänger tiden till desaturation under apnén, särskilt vid hypoxirisk, obesitas eller svår luftväg (SFAI).',mask:''},opt=A.map(x=>x[0]).filter(k=>!req.includes(k)&&!forb.includes(k)),note=k=>(c.nt&&c.nt[k])||NOTE[k]||'';
- app.querySelectorAll('[data-a]').forEach(b=>{const k=b.dataset.a,t=b.lastElementChild;if(req.includes(k)){b.classList.add('req');t.insertAdjacentHTML('beforeend','<span class="vd ok">Ska göras</span>')}else if(opt.includes(k))t.insertAdjacentHTML('beforeend','<span class="vd op">Valfritt – '+note(k)+'</span>')});
+ app.querySelectorAll('[data-a]').forEach(b=>{const k=b.dataset.a,t=b.lastElementChild;if(req.includes(k)){if(p.a.has(k)){b.classList.add('req');t.insertAdjacentHTML('beforeend','<span class="vd ok">Ska göras</span>')}else{b.classList.add('miss');t.insertAdjacentHTML('beforeend','<span class="vd no">Missad – ska göras</span>')}}else if(opt.includes(k))t.insertAdjacentHTML('beforeend','<span class="vd op">Valfritt – '+note(k)+'</span>')});
  const nm=k=>A.find(x=>x[0]===k)[1];
  $('#sub').remove();
  const title=good?(st.streak>2?'Lysande – '+st.streak+' i rad!':'Säker induktion!'):s>=max*.5?'Nästan – kolla detaljerna':'Aspirationsrisk ignorerad…';
